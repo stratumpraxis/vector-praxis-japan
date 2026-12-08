@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>個人収益化 AI活用偏差値診断｜Vector Praxis</title>
+<meta name="description" content="無料・登録不要の自己点検ツール。AIを使って“稼ぐ側”に回れているかを、制作・発信・収益接続の3軸、15問（約3分）で測り、偏差値方式のモデルスコアで表示します。回答は端末内で処理され、送信・保存されません。">
+<style>
+:root{
+--ink:#1a1d21; --sub:#5b6470; --line:#e4e7eb; --bg:#ffffff; --soft:#f6f7f9;
+--accent:#0f5132; --accent-ink:#ffffff; --gold:#8a6d1f;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; color:var(--ink); background:var(--bg); line-height:1.8; -webkit-font-smoothing:antialiased;}
+.wrap{max-width:880px; margin:0 auto; padding:0 20px;}
+header{padding:28px 0 8px; display:flex; justify-content:space-between; align-items:baseline;}
+.brand{font-weight:700; letter-spacing:.06em; font-size:15px;}
+.brand span{color:var(--sub); font-weight:400; font-size:12px; margin-left:8px; letter-spacing:.02em;}
+nav a{color:var(--sub); text-decoration:none; font-size:13px; margin-left:18px;}
+.hero{padding:48px 0 36px; border-bottom:1px solid var(--line);}
+.hero h1{font-size:32px; line-height:1.45; font-weight:700; letter-spacing:.01em;}
+.hero h1 em{font-style:normal; border-bottom:3px solid var(--accent);}
+.hero p{color:var(--sub); margin-top:18px; font-size:15px; max-width:660px;}
+.facts{display:flex; gap:10px; flex-wrap:wrap; margin-top:24px;}
+.facts span{background:var(--soft); border-radius:999px; padding:6px 14px; font-size:13px; font-weight:600;}
+.note{border:1px solid var(--line); border-radius:10px; padding:14px 16px; font-size:13px; line-height:1.8; margin:22px 0; color:var(--ink); background:#fff;}
+section{padding:40px 0; border-bottom:1px solid var(--line);}
+.kicker{font-size:11px; letter-spacing:.22em; color:var(--gold); font-weight:700; text-transform:uppercase;}
+h2{font-size:24px; margin:8px 0 14px; line-height:1.5;}
+h3.axis{margin:26px 0 6px; font-size:17px;}
+.progress{font-size:13px; color:var(--sub); margin:10px 0 6px;}
+.bar{height:8px; border:1px solid var(--line); border-radius:999px; overflow:hidden;}
+.bar i{display:block; height:100%; background:var(--accent); width:0; transition:width .3s ease;}
+.q{border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:10px 0;}
+.q legend{font-weight:600; line-height:1.6; font-size:14px; padding:0 4px;}
+.opts{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;}
+.opts label{display:inline-flex; align-items:center; gap:5px; border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer; font-size:13px;}
+.opts input{accent-color:var(--accent);}
+.opts label:has(input:checked){border-color:var(--accent); background:#f0f7f3; font-weight:700;}
+.q.missing{border-color:#c0392b;}
+.btn{display:inline-block; padding:12px 22px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:600; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; font-family:inherit;}
+.btn-primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent);}
+.submit{margin:22px 0 4px;}
+.err{color:#c0392b; font-weight:600; font-size:14px; margin-top:10px;}
+.score{font-size:64px; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums;}
+.level{font-size:20px; font-weight:700; margin:4px 0;}
+.axes{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:18px 0;}
+.axisbox{border:1px solid var(--line); border-radius:10px; padding:14px 16px;}
+.axisbox .v{font-size:26px; font-weight:800; font-variant-numeric:tabular-nums;}
+.axisbar{height:6px; border-radius:999px; background:#eceff2; margin-top:6px; overflow:hidden;}
+.axisbar i{display:block; height:100%; background:var(--accent);}
+.cardimg{max-width:100%; height:auto; border:1px solid var(--line); border-radius:10px; margin:14px 0;}
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0;}
+@keyframes drop{from{transform:translateY(-46px); opacity:0} to{transform:translateY(0); opacity:1}}
+.marker{animation:drop .9s cubic-bezier(.2,.8,.3,1) .2s both;}
+@media (prefers-reduced-motion: reduce){.marker{animation:none}.bar i{transition:none}}
+footer{padding:30px 0 44px; color:var(--sub); font-size:12px;}
+footer p{margin-bottom:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<div class="brand">Vector Praxis<span>構造を、実務へ。</span></div>
+<nav>
+<a href="./">Hub トップ</a><a href="https://note.com/deft_eel6718">note</a>
+</nav>
+</header>
+
+<div class="hero">
+<div class="kicker">Free Tool — 偏差値診断</div>
+<h1>AIを使って、<em>“稼ぐ側”</em>に回れているか。</h1>
+<p>個人収益化 AI活用偏差値診断は、制作・発信・収益接続の3軸で、あなたのAI活用の現在地を測る15問・約3分の自己点検です。知識ではなく「実際にやっているか」の頻度で聞きます。回答はあなたのブラウザの中で処理され、送信も保存もされません。</p>
+<div class="facts"><span>無料・登録不要</span><span>15問・約3分</span><span>回答は端末内処理のみ</span></div>
+<div class="note">※この診断のスコアは、採点モデルの理論分布（回答が均等に出た場合）をもとに算出した<strong>モデルスコア</strong>です。実際の利用者全体の統計ではありません。本ツールは自己点検のための目安であり、収益や成果を保証するものではありません。</div>
+</div>
+
+<section>
+<div class="kicker">The Check</div>
+<h2>15の質問に、普段の頻度で答えてください。</h2>
+<p style="color:var(--sub); font-size:14px;">選択肢は全問共通です：まったくない／たまに／ときどき／よくある／いつも。</p>
+<div class="progress"><span id="vp-count">0 / 15 回答済み</span><div class="bar"><i id="vp-barfill"></i></div></div>
+
+<form id="vp-form" novalidate>
+<h3 class="axis">A. 制作への組み込み</h3>
+<div id="vp-axis-a"></div>
+<h3 class="axis">B. 発信と集客</h3>
+<div id="vp-axis-b"></div>
+<h3 class="axis">C. 収益化への接続</h3>
+<div id="vp-axis-c"></div>
+<div class="submit">
+<button type="submit" class="btn btn-primary">結果を見る →</button>
+<p class="err" id="vp-err" hidden>未回答の質問があります。赤く表示された質問に答えてください。</p>
+</div>
+</form>
+</section>
+
+<section id="resultPanel" aria-live="polite" hidden>
+<div class="kicker">Your Result</div>
+<h2>あなたのAI活用偏差値</h2>
+<p style="color:var(--sub); font-size:14px;">AI活用スコア（平均50・偏差値方式）</p>
+<div class="score" id="vp-score">--</div>
+<div class="level" id="vp-level"></div>
+<p id="vp-band" style="font-size:14px;"></p>
+<svg id="vp-curve" viewBox="0 0 600 230" width="100%" role="img" aria-label="スコアの分布曲線とあなたの位置" style="max-width:640px">
+<path id="vp-curveline" fill="rgba(15,81,50,.12)" stroke="#0f5132" stroke-width="2"></path>
+<g id="vp-marker" class="marker">
+<line id="vp-markerline" y1="18" y2="196" stroke="#8a6d1f" stroke-width="2.5"></line>
+<circle id="vp-markerdot" cy="18" r="6" fill="#8a6d1f"></circle>
+<text id="vp-markertext" y="10" text-anchor="middle" fill="#8a6d1f" font-size="15" font-weight="700"></text>
+</g>
+<g font-size="11" fill="#5b6470">
+<text x="60" y="216" text-anchor="middle">20</text>
+<text x="210" y="216" text-anchor="middle">35</text>
+<text x="300" y="216" text-anchor="middle">50（モデルの平均）</text>
+<text x="390" y="216" text-anchor="middle">65</text>
+<text x="540" y="216" text-anchor="middle">80</text>
+</g>
+</svg>
+
+<div class="axes">
+<div class="axisbox"><div>A. 制作への組み込み</div><div class="v" id="vp-ax-a">--</div><div class="axisbar"><i id="vp-axb-a"></i></div></div>
+<div class="axisbox"><div>B. 発信と集客</div><div class="v" id="vp-ax-b">--</div><div class="axisbar"><i id="vp-axb-b"></i></div></div>
+<div class="axisbox"><div>C. 収益化への接続</div><div class="v" id="vp-ax-c">--</div><div class="axisbar"><i id="vp-axb-c"></i></div></div>
+</div>
+<p id="vp-strong" style="font-size:14px;"></p>
+<p id="vp-weak" style="font-size:14px;"></p>
+
+<h3 style="margin-top:26px;">結果カード</h3>
+<img class="cardimg" id="vp-cardimg" alt="個人収益化 AI活用偏差値診断の結果カード" width="1200" height="630">
+<canvas id="vp-canvas" width="1200" height="630" hidden></canvas>
+<div class="actions">
+<button type="button" class="btn" id="vp-dl">カード画像を保存</button>
+<button type="button" class="btn" id="vp-copy">結果テキストをコピー</button>
+<a class="btn" id="vp-x" href="#" target="_blank" rel="noopener">Xでシェア</a>
+</div>
+<p id="vp-copied" hidden style="font-size:13px; color:var(--accent); font-weight:600;">コピーしました。</p>
+<div class="note">※この偏差値は、採点モデルの理論分布（回答が均等に出た場合）をもとに算出したモデルスコアです。実際の利用者全体の統計ではありません。本ツールの結果は自己点検のための目安であり、収益や成果を保証するものではありません。</div>
+
+<div class="note">
+<b>結果の読み解きを、自分の数字で深く知りたい方へ。</b>詳細レポート（¥1,980、Vector の note で公開予定）では、あなたの3軸プロフィールの読み解き、スコア帯の組み合わせ別「詰まりパターン」、最弱軸の深掘り、30日アクションプラン、記事ファネル・ワークシートをまとめています。準備が整い次第、このページから案内します。
+</div>
+</section>
+
+<footer>
+<p>Vector Praxis Works — 診断は現在地の確認です。次の一手は、結果の最弱軸から。</p>
+<p>本ページの内容は売上や収益を保証するものではありません。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+'use strict';
+/* Measurement: completion counting.
+   Central counting uses GoatCounter (free for reasonable use) once the lane
+   sets its site code in GC_CODE below. Until then vpMeasure() records the
+   event on-device only (localStorage counter) and sends nothing anywhere. */
+var GC_CODE='';
+function vpMeasure(kind, detail){
+  try{
+    var k='vp_hensachi_'+kind+'_count';
+    var n=parseInt(localStorage.getItem(k)||'0',10)+1;
+    localStorage.setItem(k,String(n));
+    localStorage.setItem('vp_hensachi_'+kind+'_last', new Date().toISOString());
+  }catch(e){}
+  if(GC_CODE && window.goatcounter && window.goatcounter.count){
+    window.goatcounter.count({path:'/ai-hensachi.html/'+kind, event:true, title:'hensachi '+kind+(detail?' '+detail:'')});
+  }
+}
+if(GC_CODE){
+  var s=document.createElement('script');
+  s.async=true; s.src='https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter','https://'+GC_CODE+'.goatcounter.com/count');
+  document.head.appendChild(s);
+}
+
+var OPTS=['まったくない','たまに','ときどき','よくある','いつも'];
+var QS={
+a:[
+{t:'下書きや構成案づくりにAIを使い、ゼロから書く時間を減らしている'},
+{t:'AIの文章を自分の言葉や経験で書き直してから公開している'},
+{t:'ネタ出しにAIを使い、書きたいテーマのリストを常に持っている'},
+{t:'記事のタイトルや見出しを、AIと複数案から選んで決めている'},
+{t:'AIに書かせた文章を、内容を確認せずに公開したことがある',rev:true}
+],
+b:[
+{t:'公開した記事の反応（スキ・PV・コメント）を定期的に確認している'},
+{t:'反応の良かった記事の型（構成・テーマ）を記録し、次の記事に活かしている'},
+{t:'記事同士をリンクでつなぎ、読者の次の行き先を用意している'},
+{t:'無料記事の中に、有料記事やマガジンへの案内を置いている'},
+{t:'SNSなど note の外から読者を運ぶ導線を持っている'}
+],
+c:[
+{t:'有料記事やマガジンなど、販売する商品の形が決まっている'},
+{t:'無料で出す範囲と有料にする範囲の線引きが決まっている'},
+{t:'価格を「なんとなく」ではなく、根拠を持って決めている'},
+{t:'売れた記事と売れなかった記事の違いを、言葉で説明できる'},
+{t:'収益の記録（売上・どこから売れたか）をつけ、月に1回は見返している'}
+]
+};
+var AXES=[['a','A. 制作への組み込み'],['b','B. 発信と集客'],['c','C. 収益化への接続']];
+var STRONG={
+a:'いま効いているのは「制作への組み込み」です。AIが作る工程の中に入っていることが、継続の土台になっています。',
+b:'いま効いているのは「発信と集客」です。出した記事の反応を見て次につなげる回路が動いています。',
+c:'いま効いているのは「収益化への接続」です。作ったものを売る形までつながっているのが強みです。'
+};
+var STRONG_SHORT={
+a:'強みは「制作への組み込み」。AIが作る工程の中に入っています。',
+b:'強みは「発信と集客」。反応を見て次につなげる回路が動いています。',
+c:'強みは「収益化への接続」。売る形までつながっています。'
+};
+var WEAK={
+a:'次に整えると一番効くのは「制作への組み込み」です。最初の一手：次に書く1本だけ、構成案をAIに作らせてから書き始めてください。',
+b:'次に整えると一番効くのは「発信と集客」です。最初の一手：反応の良かった記事を1本選び、その型（テーマと構成）を1行で記録してください。',
+c:'次に整えると一番効くのは「収益化への接続」です。最初の一手：無料で出す範囲と有料にする範囲の線引きを、1行で書いてください。'
+};
+function bandOf(s){
+if(s>=70) return {name:'収益の仕組み化段階',share:'2.7%'};
+if(s>=60) return {name:'収益接続段階',share:'13.2%'};
+if(s>=55) return {name:'実践習慣化段階',share:'16.7%'};
+if(s>=45) return {name:'部分実践段階',share:'34.9%'};
+if(s>=40) return {name:'入り口段階',share:'16.7%'};
+if(s>=30) return {name:'整備スタート段階',share:'13.1%'};
+return {name:'整備スタート段階',share:'2.7%'};
+}
+function clamp(v){return Math.max(20,Math.min(80,v));}
+function dev(total){return clamp(Math.round(50+10*(total-30)/5.48));}
+function devAxis(v){return clamp(Math.round(50+10*(v-10)/3.16));}
+
+AXES.forEach(function(ax){
+var host=document.getElementById('vp-axis-'+ax[0]);
+QS[ax[0]].forEach(function(q,i){
+var fs=document.createElement('fieldset'); fs.className='q'; fs.dataset.qid=ax[0]+i;
+var lg=document.createElement('legend'); lg.textContent=(i+1)+'. '+q.t; fs.appendChild(lg);
+var opts=document.createElement('div'); opts.className='opts';
+OPTS.forEach(function(label,v){
+var lb=document.createElement('label');
+var inp=document.createElement('input'); inp.type='radio'; inp.name='q_'+ax[0]+i; inp.value=v;
+lb.appendChild(inp); lb.appendChild(document.createTextNode(label)); opts.appendChild(lb);
+});
+fs.appendChild(opts); host.appendChild(fs);
+});
+});
+
+var form=document.getElementById('vp-form');
+var countEl=document.getElementById('vp-count'), barEl=document.getElementById('vp-barfill');
+function answeredCount(){
+var n=0;
+AXES.forEach(function(ax){ QS[ax[0]].forEach(function(q,i){ if(form.querySelector('input[name="q_'+ax[0]+i+'"]:checked')) n++; });});
+return n;
+}
+form.addEventListener('change',function(){
+var n=answeredCount(); countEl.textContent=n+' / 15 回答済み'; barEl.style.width=(n/15*100)+'%';
+});
+
+function pdf(x){ var z=(x-50)/10; return Math.exp(-z*z/2);}
+(function drawCurve(){
+var pts=[], W=600, base=196, top=28;
+for(var x=15;x<=85;x+=1){
+var px=(x-15)/70*W, py=base-(pdf(x)/pdf(50))*(base-top);
+pts.push((x===15?'M':'L')+px.toFixed(1)+' '+py.toFixed(1));
+}
+pts.push('L600 196 L0 196 Z');
+document.getElementById('vp-curveline').setAttribute('d',pts.join(' '));
+})();
+function xOf(score){ return (score-15)/70*600;}
+
+function wrapText(ctx,text,maxW){
+var lines=[], line='';
+for(var i=0;i<text.length;i++){
+var t=line+text[i];
+if(ctx.measureText(t).width>maxW && line){ lines.push(line); line=text[i];} else line=t;
+}
+if(line) lines.push(line); return lines;
+}
+
+var lastResult=null;
+function drawCard(r){
+var cv=document.getElementById('vp-canvas'), ctx=cv.getContext('2d');
+ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,1200,630);
+ctx.fillStyle='#0f5132'; ctx.fillRect(0,0,1200,10);
+ctx.fillStyle='#5b6470'; ctx.font='600 26px sans-serif'; ctx.fillText('個人収益化 AI活用偏差値診断 · Vector Praxis',56,72);
+ctx.fillStyle='#1a1d21'; ctx.font='800 190px sans-serif'; ctx.fillText(String(r.score),56,290);
+ctx.font='700 44px sans-serif'; ctx.fillStyle='#8a6d1f'; ctx.fillText(r.band.name,330,205);
+ctx.font='400 28px sans-serif'; ctx.fillStyle='#3c454f';
+ctx.fillText('モデル上の割合：このスコア帯は '+r.band.share,330,262);
+var ox=56, oy=470, ow=520, oh=110;
+ctx.strokeStyle='#0f5132'; ctx.fillStyle='rgba(15,81,50,.12)'; ctx.beginPath();
+for(var x=15;x<=85;x+=1){ var px=ox+(x-15)/70*ow, py=oy-(pdf(x)/pdf(50))*oh; if(x===15) ctx.moveTo(px,oy); else ctx.lineTo(px,py);}
+ctx.lineTo(ox+ow,oy); ctx.lineTo(ox,oy); ctx.closePath(); ctx.fill(); ctx.stroke();
+var mx=ox+(r.score-15)/70*ow;
+ctx.strokeStyle='#8a6d1f'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(mx,oy-oh-24); ctx.lineTo(mx,oy); ctx.stroke();
+ctx.fillStyle='#8a6d1f'; ctx.beginPath(); ctx.arc(mx,oy-oh-24,8,0,7); ctx.fill();
+ctx.fillStyle='#1a1d21'; ctx.font='700 30px sans-serif';
+ctx.fillText('A 制作 '+r.ax.a+'　B 発信 '+r.ax.b+'　C 収益接続 '+r.ax.c,620,420);
+ctx.font='400 27px sans-serif'; ctx.fillStyle='#3c454f';
+var lines=wrapText(ctx,r.strongShort,524);
+lines.slice(0,4).forEach(function(ln,i){ ctx.fillText(ln,620,470+i*38);});
+ctx.font='400 22px sans-serif'; ctx.fillStyle='#5b6470';
+ctx.fillText('※モデルスコアです。実際の利用者全体の統計ではありません。',56,592);
+document.getElementById('vp-cardimg').src=cv.toDataURL('image/png');
+}
+
+form.addEventListener('submit',function(ev){
+ev.preventDefault();
+var err=document.getElementById('vp-err'); err.hidden=true;
+var totals={a:0,b:0,c:0}, ok=true;
+AXES.forEach(function(ax){
+QS[ax[0]].forEach(function(q,i){
+var sel=form.querySelector('input[name="q_'+ax[0]+i+'"]:checked');
+var fs=form.querySelector('[data-qid="'+ax[0]+i+'"]');
+if(!sel){ ok=false; fs.classList.add('missing'); return;}
+fs.classList.remove('missing');
+var v=parseInt(sel.value,10); if(q.rev) v=4-v;
+totals[ax[0]]+=v;
+});
+});
+if(!ok){ err.hidden=false; var m=form.querySelector('.q.missing'); if(m) m.scrollIntoView({behavior:'smooth',block:'center'}); return;}
+var total=totals.a+totals.b+totals.c;
+var score=dev(total);
+var axScores={a:devAxis(totals.a),b:devAxis(totals.b),c:devAxis(totals.c)};
+var band=bandOf(score);
+var keys=['a','b','c'];
+var strongKey=keys.reduce(function(p,k){return axScores[k]>axScores[p]?k:p;},'a');
+var weakKey=keys.reduce(function(p,k){return axScores[k]<axScores[p]?k:p;},'a');
+var r={score:score,band:band,ax:axScores,strongShort:STRONG_SHORT[strongKey]};
+lastResult=r;
+document.getElementById('vp-score').textContent=score;
+document.getElementById('vp-level').textContent=band.name;
+document.getElementById('vp-band').textContent='このスコア帯は、モデル上の割合で '+band.share+' です（採点モデルの理論分布に基づく目安）。';
+var mx=xOf(score);
+var line=document.getElementById('vp-markerline'), dot=document.getElementById('vp-markerdot'), txt=document.getElementById('vp-markertext');
+line.setAttribute('x1',mx); line.setAttribute('x2',mx);
+dot.setAttribute('cx',mx); txt.setAttribute('x',mx); txt.textContent=score;
+var marker=document.getElementById('vp-marker');
+marker.style.animation='none'; void marker.getBoundingClientRect(); marker.style.animation='';
+keys.forEach(function(k){
+document.getElementById('vp-ax-'+k).textContent=axScores[k];
+document.getElementById('vp-axb-'+k).style.width=((axScores[k]-20)/60*100)+'%';
+});
+document.getElementById('vp-strong').textContent=STRONG[strongKey];
+document.getElementById('vp-weak').textContent=WEAK[weakKey];
+drawCard(r);
+var shareText='個人収益化 AI活用偏差値診断で、私のスコアは '+score+'（'+band.name+'）でした。制作・発信・収益接続の3軸で測る15問の自己点検です。';
+var shareUrl='https://stratumpraxis.github.io/vector-praxis-japan/ai-hensachi.html?utm_source=x&utm_medium=content&utm_campaign=vector-hensachi-202612';
+document.getElementById('vp-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText)+'&url='+encodeURIComponent(shareUrl);
+var panel=document.getElementById('resultPanel'); panel.hidden=false;
+panel.scrollIntoView({behavior:'smooth',block:'start'});
+vpMeasure('complete','score-'+score);
+});
+
+document.getElementById('vp-dl').addEventListener('click',function(){
+var cv=document.getElementById('vp-canvas');
+var a=document.createElement('a'); a.download='vector-ai-hensachi-result.png'; a.href=cv.toDataURL('image/png'); a.click();
+});
+document.getElementById('vp-copy').addEventListener('click',function(){
+if(!lastResult) return;
+var t='個人収益化 AI活用偏差値 '+lastResult.score+'（'+lastResult.band.name+'）／ A 制作への組み込み '+lastResult.ax.a+'・B 発信と集客 '+lastResult.ax.b+'・C 収益化への接続 '+lastResult.ax.c+'／ '+lastResult.strongShort+' https://stratumpraxis.github.io/vector-praxis-japan/ai-hensachi.html ※モデルスコア（実人口の統計ではありません）';
+function done(){ document.getElementById('vp-copied').hidden=false;}
+if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,done);}
+else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done();}
+});
+vpMeasure('view','');
+})();
+</script>
+</body>
+</html>
