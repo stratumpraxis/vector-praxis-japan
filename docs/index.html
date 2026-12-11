@@ -39,30 +39,41 @@ h2{font-size:24px; margin:8px 0 14px; line-height:1.5;}
 .diag button:hover{border-color:var(--accent);}
 .diag button.active{border-color:var(--accent); background:#f0f7f3;}
 .diag-result{margin-top:16px; background:var(--soft); border-radius:10px; padding:18px; display:none;}
-.diag-result.price{color:var(--gold); font-weight:700; font-size:13px;}
+.diag-result .price{color:var(--gold); font-weight:700; font-size:13px;}
 .diag-result h3{font-size:17px; margin:4px 0 6px;}
 .diag-result p{font-size:13px; color:var(--sub);}
 .diag-result a{display:inline-block; margin-top:10px; font-size:13px; font-weight:700; color:var(--accent); text-decoration:none;}
 .featured{background:#10241a; color:#eef3f0; border-radius:14px; padding:28px;}
-.featured.kicker{color:#c9a94e;}
+.featured .kicker{color:#c9a94e;}
 .featured h2{color:#fff;}
 .featured p{color:#c3cec8; font-size:14px; max-width:600px;}
-.featured.price-row{margin:16px 0 6px; font-size:15px;}
-.featured.price-row s{color:#8fa398;}
-.featured.price-row b{font-size:26px; color:#fff; margin-left:8px;}
-.featured.btn{background:#fff; color:#10241a; margin-top:14px;}
+.featured .price-row{margin:16px 0 6px; font-size:15px;}
+.featured .price-row s{color:#8fa398;}
+.featured .price-row b{font-size:26px; color:#fff; margin-left:8px;}
+.featured .btn{background:#fff; color:#10241a; margin-top:14px;}
 .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px;}
 @media (max-width:640px){.grid{grid-template-columns:1fr;}.hero h1{font-size:27px;}}
 .card{border:1px solid var(--line); border-radius:12px; padding:18px; display:flex; flex-direction:column;}
-.card.tag{font-size:11px; color:var(--gold); font-weight:700; letter-spacing:.08em;}
+.card .tag{font-size:11px; color:var(--gold); font-weight:700; letter-spacing:.08em;}
 .card h3{font-size:16px; line-height:1.6; margin:6px 0 8px;}
 .card p{font-size:13px; color:var(--sub); flex:1;}
-.card.foot{margin-top:14px; display:flex; justify-content:space-between; align-items:center;}
-.card.price{font-weight:700;}
+.card .foot{margin-top:14px; display:flex; justify-content:space-between; align-items:center;}
+.card .price{font-weight:700;}
 .card a{font-size:13px; font-weight:700; color:var(--accent); text-decoration:none;}
 .path{counter-reset:step; margin-top:18px; display:grid; gap:10px;}
 .path li{list-style:none; background:var(--soft); border-radius:10px; padding:12px 16px; font-size:14px;}
 .path li b{color:var(--accent); margin-right:8px;}
+.btn{transition:background .18s ease,border-color .18s ease,transform .18s ease;}
+.btn-primary:hover{background:#0b3d27;}
+.btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+.btn:focus-visible, .diag button:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+.featured{background:linear-gradient(135deg,#10241a 0%,#173d29 100%); box-shadow:0 14px 34px rgba(16,36,26,.22);}
+.featured .btn:hover{background:#e8f0eb;}
+.card{transition:border-color .18s ease, box-shadow .18s ease;}
+.card:hover{border-color:var(--accent); box-shadow:0 8px 22px rgba(16,36,26,.09);}
+.diag button{transition:border-color .18s ease, background .18s ease;}
+.step{border-top:3px solid var(--accent);}
+@media (prefers-reduced-motion: reduce){.btn,.card,.diag button{transition:none}}
 footer{padding:30px 0 44px; color:var(--sub); font-size:12px;}
 footer p{margin-bottom:6px;}
 </style>
@@ -125,6 +136,12 @@ footer p{margin-bottom:6px;}
 <h3>AIエージェントに店を任せて3か月。60商品で売上ゼロだった店と、売れた2つの場所の話</h3>
 <p>60商品で売上ゼロだった海外ストアと、実際に売れた2つの場所の検証記録。週次キューの作り方、SKILL.md全文、支出トラッカーの設計図まで、運営の実物仕様を公開。</p>
 <div class="foot"><span class="price">¥2,980</span><a href="https://note.com/deft_eel6718/n/n7e50cb4c7dbe">販売ページを見る →</a></div>
+</div>
+<div class="card">
+<div class="tag">有料記事</div>
+<h3>AIエージェント運営の「完全実装パック」｜週次キュー・コンテンツエンジン・売上検証の実物仕様を全部渡す</h3>
+<p>実際にAIエージェントへ事業運営を渡して回している仕組みの、実物の仕様書とテンプレート一式。需要検知・生産・検証の3層構造で、「任せるだけ」で失敗する3パターンへの対策を全部開示。旗艦記事（60商品で売上ゼロだった店の話）の続編です。</p>
+<div class="foot"><span class="price">¥4,980</span><a href="https://note.com/deft_eel6718/n/n08d287865215">販売ページを見る →</a></div>
 </div>
 <div class="card">
 <div class="tag">有料記事</div>
@@ -224,11 +241,11 @@ fit: "AIを入れても忙しさが変わらないと感じる方。",
 url: "https://note.com/deft_eel6718/m/mde8769ff3823"
 },
 all: {
-check: "6本を順に読む前提で、自分の現在地（需要・導線・仕組み化のどこで詰まっているか）を先に一つ決める。",
+check: "8本を順に読む前提で、自分の現在地（需要・導線・仕組み化のどこで詰まっているか）を先に一つ決める。",
 metric: "読み終えた本数 / 実務に移した手順の数",
 price: "有料マガジン · ¥9,800（単品合計¥31,840）",
 title: "AI・note・個人収益化 実践設計",
-desc: "有料記事6本のセット。案件選定から成約導線、仕事の仕組み化、収益化システムまでを一式で。",
+desc: "有料記事8本のセット。案件選定から成約導線、仕事の仕組み化、収益化システムまでを一式で。",
 fit: "テーマごとに買うより、体系で一気に揃えたい方。",
 url: "https://note.com/deft_eel6718/m/mde8769ff3823"
 }
