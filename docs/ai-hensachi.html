@@ -54,6 +54,14 @@ h3.axis{margin:26px 0 6px; font-size:17px;}
 @keyframes drop{from{transform:translateY(-46px); opacity:0} to{transform:translateY(0); opacity:1}}
 .marker{animation:drop .9s cubic-bezier(.2,.8,.3,1) .2s both;}
 @media (prefers-reduced-motion: reduce){.marker{animation:none}.bar i{transition:none}}
+.btn{transition:background .18s ease,border-color .18s ease;}
+.btn-primary:hover{background:#0b3d27;border-color:#0b3d27;}
+.btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+.paidbox{background:linear-gradient(135deg,#10241a 0%,#173d29 100%); color:#eef3f0; border:none; box-shadow:0 14px 34px rgba(16,36,26,.22);}
+.paidbox p{color:#c3cec8; font-size:13px; margin-top:8px;}
+.paidbox .btn{margin-top:14px; background:#fff; color:#10241a; border-color:#fff;}
+.paidbox .btn:hover{background:#e8f0eb;}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}}
 footer{padding:30px 0 44px; color:var(--sub); font-size:12px;}
 footer p{margin-bottom:6px;}
 </style>
@@ -64,7 +72,7 @@ footer p{margin-bottom:6px;}
 <header>
 <div class="brand">Vector Praxis<span>構造を、実務へ。</span></div>
 <nav>
-<a href="./">Hub トップ</a><a href="https://note.com/deft_eel6718">note</a>
+<a href="./">Hub トップ</a><a href="https://note.com/deft_eel6718/m/mde8769ff3823">有料マガジン ¥9,800</a><a href="https://note.com/deft_eel6718">note</a>
 </nav>
 </header>
 
@@ -138,8 +146,11 @@ footer p{margin-bottom:6px;}
 <p id="vp-copied" hidden style="font-size:13px; color:var(--accent); font-weight:600;">コピーしました。</p>
 <div class="note">※この偏差値は、採点モデルの理論分布（回答が均等に出た場合）をもとに算出したモデルスコアです。実際の利用者全体の統計ではありません。本ツールの結果は自己点検のための目安であり、収益や成果を保証するものではありません。</div>
 
-<div class="note">
-<b>結果の読み解きを、自分の数字で深く知りたい方へ。</b>詳細レポート（¥1,980、Vector の note で公開予定）では、あなたの3軸プロフィールの読み解き、スコア帯の組み合わせ別「詰まりパターン」、最弱軸の深掘り、30日アクションプラン、記事ファネル・ワークシートをまとめています。準備が整い次第、このページから案内します。
+<div class="note paidbox">
+<b>結果の読み解きを、自分の数字で深く知りたい方へ。</b>
+<p>詳細レポート（¥1,980、Vector の note で公開予定）では、あなたの3軸プロフィールの読み解き、スコア帯の組み合わせ別「詰まりパターン」、最弱軸の深掘り、30日アクションプラン、記事ファネル・ワークシートをまとめています。準備が整い次第、このページから案内します。</p>
+<p>いま読める形で体系化したものが、有料マガジン「AI・note・個人収益化 実践設計」です。有料記事8本セット（単品合計¥31,840 → ¥9,800）で、診断で出た最弱軸のテーマから読み始めるのがおすすめです。</p>
+<a class="btn" href="https://note.com/deft_eel6718/m/mde8769ff3823">有料マガジン（¥9,800）の販売ページを見る</a>
 </div>
 </section>
 
