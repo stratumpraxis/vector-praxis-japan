@@ -62,6 +62,16 @@ h3.axis{margin:26px 0 6px; font-size:17px;}
 .paidbox .btn{margin-top:14px; background:#fff; color:#10241a; border-color:#fff;}
 .paidbox .btn:hover{background:#e8f0eb;}
 @media (prefers-reduced-motion: reduce){.btn{transition:none}}
+/* === Visual pass 2026-12-12 === */
+.axisbar i{width:0;}
+#vp-radar text{font-family:inherit;}
+@media (prefers-reduced-motion: no-preference){
+.axisbar i{transition:width .8s cubic-bezier(.2,0,0,1);}
+.vp-hero-poly{stroke-dasharray:320; stroke-dashoffset:320; animation:vpDraw 1s cubic-bezier(.2,0,0,1) .25s both;}
+@keyframes vpDraw{to{stroke-dashoffset:0;}}
+.score{animation:vpScoreIn .45s cubic-bezier(.2,0,0,1) both;}
+@keyframes vpScoreIn{from{opacity:0; transform:translateY(12px); filter:blur(4px);} to{opacity:1; transform:none; filter:none;}}
+}
 footer{padding:30px 0 44px; color:var(--sub); font-size:12px;}
 footer p{margin-bottom:6px;}
 </style>
@@ -81,6 +91,32 @@ footer p{margin-bottom:6px;}
 <h1>AIを使って、<em>“稼ぐ側”</em>に回れているか。</h1>
 <p>個人収益化 AI活用偏差値診断は、制作・発信・収益接続の3軸で、あなたのAI活用の現在地を測る15問・約3分の自己点検です。知識ではなく「実際にやっているか」の頻度で聞きます。回答はあなたのブラウザの中で処理され、送信も保存もされません。</p>
 <div class="facts"><span>無料・登録不要</span><span>15問・約3分</span><span>回答は端末内処理のみ</span></div>
+<svg viewBox="0 0 640 170" width="100%" role="img" aria-label="診断の3軸（制作・発信・収益接続）のレーダーイメージ" style="max-width:640px; margin-top:26px; display:block;">
+<rect x="2" y="2" width="636" height="166" rx="14" fill="#f6f7f9" stroke="#e4e7eb"/>
+<g transform="translate(100,85)">
+<polygon points="0,-58 50.2,29 -50.2,29" fill="none" stroke="#dfe4e8"/>
+<polygon points="0,-38.3 33.2,19.1 -33.2,19.1" fill="none" stroke="#dfe4e8"/>
+<polygon points="0,-19.1 16.6,9.6 -16.6,9.6" fill="none" stroke="#dfe4e8"/>
+<line x1="0" y1="0" x2="0" y2="-58" stroke="#dfe4e8"/>
+<line x1="0" y1="0" x2="50.2" y2="29" stroke="#dfe4e8"/>
+<line x1="0" y1="0" x2="-50.2" y2="29" stroke="#dfe4e8"/>
+<polygon class="vp-hero-poly" points="0,-44 30,17 -22,13" fill="rgba(15,81,50,.16)" stroke="#0f5132" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="0" cy="-44" r="4" fill="#8a6d1f"/>
+<circle cx="30" cy="17" r="4" fill="#8a6d1f"/>
+<circle cx="-22" cy="13" r="4" fill="#8a6d1f"/>
+</g>
+<g font-size="13.5">
+<rect x="196" y="34" width="10" height="10" fill="#0f5132"/>
+<text x="216" y="44" font-weight="700" fill="#1a1d21">A 制作への組み込み</text>
+<text x="216" y="63" font-size="12" fill="#5b6470">AIを「作る工程」の中に入れているか</text>
+<rect x="196" y="76" width="10" height="10" fill="#0f5132" opacity=".65"/>
+<text x="216" y="86" font-weight="700" fill="#1a1d21">B 発信と集客</text>
+<text x="216" y="105" font-size="12" fill="#5b6470">反応を見て、次の一手につなげているか</text>
+<rect x="196" y="118" width="10" height="10" fill="#8a6d1f"/>
+<text x="216" y="128" font-weight="700" fill="#1a1d21">C 収益化への接続</text>
+<text x="216" y="147" font-size="12" fill="#5b6470">作ったものが「売る形」までつながっているか</text>
+</g>
+</svg>
 <div class="note">※この診断のスコアは、採点モデルの理論分布（回答が均等に出た場合）をもとに算出した<strong>モデルスコア</strong>です。実際の利用者全体の統計ではありません。本ツールは自己点検のための目安であり、収益や成果を保証するものではありません。</div>
 </div>
 
@@ -124,6 +160,36 @@ footer p{margin-bottom:6px;}
 <text x="300" y="216" text-anchor="middle">50（モデルの平均）</text>
 <text x="390" y="216" text-anchor="middle">65</text>
 <text x="540" y="216" text-anchor="middle">80</text>
+</g>
+</svg>
+
+<svg id="vp-radar" viewBox="0 0 300 250" width="100%" role="img" aria-label="3軸スコアのレーダーチャート" style="max-width:420px; display:block; margin:10px auto 0;">
+<g fill="none" stroke="#dfe4e8">
+<polygon points="150,40 229.7,178 70.3,178"/>
+<polygon points="150,63 209.8,166.5 90.2,166.5"/>
+<polygon points="150,86 189.8,155 110.2,155"/>
+<polygon points="150,109 169.9,143.5 130.1,143.5"/>
+</g>
+<g stroke="#dfe4e8">
+<line x1="150" y1="132" x2="150" y2="40"/>
+<line x1="150" y1="132" x2="229.7" y2="178"/>
+<line x1="150" y1="132" x2="70.3" y2="178"/>
+</g>
+<polygon id="vp-radar-poly" points="" fill="rgba(15,81,50,.16)" stroke="#0f5132" stroke-width="2" stroke-linejoin="round"/>
+<g fill="#8a6d1f">
+<circle id="vp-rd-a" r="4.5" cx="150" cy="132"/>
+<circle id="vp-rd-b" r="4.5" cx="150" cy="132"/>
+<circle id="vp-rd-c" r="4.5" cx="150" cy="132"/>
+</g>
+<g font-size="12" fill="#5b6470" font-weight="600">
+<text x="150" y="26" text-anchor="middle">A 制作</text>
+<text x="243" y="198">B 発信</text>
+<text x="57" y="198" text-anchor="end">C 収益接続</text>
+</g>
+<g font-size="13" font-weight="800" fill="#1a1d21">
+<text id="vp-rv-a" text-anchor="middle"></text>
+<text id="vp-rv-b"></text>
+<text id="vp-rv-c" text-anchor="end"></text>
 </g>
 </svg>
 
@@ -313,6 +379,66 @@ ctx.fillText('※モデルスコアです。実際の利用者全体の統計で
 document.getElementById('vp-cardimg').src=cv.toDataURL('image/png');
 }
 
+/* Visual pass 2026-12-12: result radar + display animation.
+   Display-only: reads axScores/score after the result is rendered and never
+   feeds back into scoring, the result card, or the share text. */
+function radarPt(axis, frac){
+var ang = [-90, 30, 150][axis] * Math.PI/180;
+return [150 + 92*frac*Math.cos(ang), 132 + 92*frac*Math.sin(ang)];
+}
+function drawRadar(ax){
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var vals = [ax.a, ax.b, ax.c];
+var targets = vals.map(function(v){ return (v-20)/60; });
+var poly = document.getElementById('vp-radar-poly');
+var dots = [document.getElementById('vp-rd-a'), document.getElementById('vp-rd-b'), document.getElementById('vp-rd-c')];
+var labels = [document.getElementById('vp-rv-a'), document.getElementById('vp-rv-b'), document.getElementById('vp-rv-c')];
+function render(f){
+var pts = targets.map(function(t, i){ var p = radarPt(i, t*f); return p[0].toFixed(1)+','+p[1].toFixed(1); });
+poly.setAttribute('points', pts.join(' '));
+dots.forEach(function(d, i){ var p = radarPt(i, targets[i]*f); d.setAttribute('cx', p[0].toFixed(1)); d.setAttribute('cy', p[1].toFixed(1)); });
+}
+function finish(){
+render(1);
+labels.forEach(function(lb, i){
+var p = radarPt(i, targets[i]);
+if(i===0){ lb.setAttribute('x', p[0]); lb.setAttribute('y', Math.max(14, p[1]-12)); }
+else if(i===1){ lb.setAttribute('x', p[0]+10); lb.setAttribute('y', p[1]+4); }
+else { lb.setAttribute('x', p[0]-10); lb.setAttribute('y', p[1]+4); }
+lb.textContent = vals[i];
+});
+}
+if(reduce){ finish(); return; }
+var start = null, dur = 650;
+function tick(ts){
+if(!start) start = ts;
+var p = Math.min(1,(ts-start)/dur), e = 1-Math.pow(1-p,3);
+render(e);
+if(p<1) requestAnimationFrame(tick); else finish();
+}
+requestAnimationFrame(tick);
+}
+function animateResult(ax, score){
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce) return;
+var keys = ['a','b','c'];
+keys.forEach(function(k){
+var bar = document.getElementById('vp-axb-'+k);
+var finalW = bar.style.width;
+bar.style.width = '0%';
+requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.width = finalW; }); });
+});
+var scoreEl = document.getElementById('vp-score');
+var start = null, dur = 650;
+function tick(ts){
+if(!start) start = ts;
+var p = Math.min(1,(ts-start)/dur), e = 1-Math.pow(1-p,3);
+scoreEl.textContent = Math.round(50 + (score-50)*e);
+if(p<1) requestAnimationFrame(tick); else scoreEl.textContent = score;
+}
+requestAnimationFrame(tick);
+}
+
 form.addEventListener('submit',function(ev){
 ev.preventDefault();
 var err=document.getElementById('vp-err'); err.hidden=true;
@@ -359,6 +485,7 @@ document.getElementById('vp-x').href='https://twitter.com/intent/tweet?text='+en
 var panel=document.getElementById('resultPanel'); panel.hidden=false;
 panel.scrollIntoView({behavior:'smooth',block:'start'});
 vpMeasure('complete','score-'+score);
+try{ drawRadar(axScores); animateResult(axScores, score); }catch(e){}
 });
 
 document.getElementById('vp-dl').addEventListener('click',function(){

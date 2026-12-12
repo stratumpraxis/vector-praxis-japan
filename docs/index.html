@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vector Praxis｜構造を、実務へ。</title>
 <meta name="description" content="Vector Praxisは、AI・構造思考・知識整理を、実務と収益設計へつなげる日本語プロジェクトです。有料記事8本セット（単品合計¥31,840→¥9,800）と単品記事への公式Hub。">
+<script>document.documentElement.className+=' js';</script>
 <style>
 :root{
 --ink:#1a1d21; --sub:#5b6470; --line:#e4e7eb; --bg:#ffffff; --soft:#f6f7f9;
@@ -74,6 +75,48 @@ h2{font-size:24px; margin:8px 0 14px; line-height:1.5;}
 .diag button{transition:border-color .18s ease, background .18s ease;}
 .step{border-top:3px solid var(--accent);}
 @media (prefers-reduced-motion: reduce){.btn,.card,.diag button{transition:none}}
+/* === Visual pass 2026-12-12 === */
+.hero-grid{display:grid; grid-template-columns:1fr; gap:30px; align-items:center;}
+@media (min-width:820px){.hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);}}
+.hero-visual svg{display:block; width:100%; height:auto;}
+.btn:not(:disabled):active{transform:scale(.96);}
+.mag-chips{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 4px;}
+.mag-chips span{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:5px 12px; font-size:12px; color:#eef3f0;}
+.mag-chips i{font-style:normal; color:#c9a94e; font-weight:700; margin-right:6px;}
+.featured .price-row s{position:relative; text-decoration:none;}
+.featured .price-row s::after{content:""; position:absolute; left:-2px; right:-2px; top:54%; height:2px; background:#c9a94e; border-radius:2px;}
+.cover{border-radius:8px; overflow:hidden; margin-bottom:14px; background:#eef3f0;}
+.cover svg{display:block; width:100%; height:auto;}
+.flow{display:flex; align-items:stretch; gap:10px; margin-top:22px;}
+.flow-step{flex:1 1 0; min-width:0; border:1px solid var(--line); border-radius:12px; padding:16px; text-decoration:none; color:var(--ink); background:#fff; display:flex; flex-direction:column; gap:2px;}
+.flow-step .flow-num{font-size:11px; letter-spacing:.14em; color:var(--gold); font-weight:700;}
+.flow-step b{font-size:15px; line-height:1.55;}
+.flow-step span.desc{font-size:12.5px; color:var(--sub); line-height:1.65;}
+.flow-step.paid{background:linear-gradient(135deg,#10241a 0%,#173d29 100%); border-color:#10241a; color:#eef3f0;}
+.flow-step.paid .flow-num{color:#c9a94e;}
+.flow-step.paid span.desc{color:#c3cec8;}
+.flow-step.paid s{color:#8fa398;}
+.flow-arrow{align-self:center; color:var(--accent); font-weight:800; font-size:18px;}
+@media (max-width:640px){.flow{flex-direction:column;}.flow-arrow{transform:rotate(90deg);}}
+@media (hover:hover){
+.card:hover .cover svg{transform:scale(1.03);}
+.flow-step:hover{border-color:var(--accent);}
+.flow-step.paid:hover{border-color:#c9a94e;}
+}
+.cover svg{transition:transform .3s ease-out;}
+.flow-step{transition:border-color .18s ease;}
+@media (prefers-reduced-motion: no-preference){
+.hv{animation:hvIn .45s cubic-bezier(.2,0,0,1) both;}
+.hv-d1{animation-delay:.1s;}
+.hv-d2{animation-delay:.2s;}
+@keyframes hvIn{from{opacity:0; transform:translateY(12px); filter:blur(4px);} to{opacity:1; transform:none; filter:none;}}
+html.js .rv{opacity:0; transform:translateY(12px); filter:blur(4px);}
+html.js .rv.on{opacity:1; transform:none; filter:none; transition:opacity .45s ease-out, transform .45s ease-out, filter .45s ease-out;}
+.featured.rv .price-row s::after{transform:scaleX(0); transform-origin:left center;}
+.featured.rv.on .price-row s::after{transform:scaleX(1); transition:transform .6s ease-out .3s;}
+.radar-poly{stroke-dasharray:400; stroke-dashoffset:400; animation:drawPoly 1s cubic-bezier(.2,0,0,1) .35s both;}
+@keyframes drawPoly{to{stroke-dashoffset:0;}}
+}
 footer{padding:30px 0 44px; color:var(--sub); font-size:12px;}
 footer p{margin-bottom:6px;}
 </style>
@@ -89,12 +132,58 @@ footer p{margin-bottom:6px;}
 </header>
 
 <div class="hero">
-<h1>複雑な情報を、<em>使える構造</em>へ。</h1>
-<p>Vector Praxisは、AI・構造思考・知識整理を、実務と収益設計へつなげる日本語プロジェクトです。読むだけで終わらず、次の判断と行動が見える形に整理します。</p>
-<div class="cta-row">
+<div class="hero-grid">
+<div class="hero-main">
+<h1 class="hv">複雑な情報を、<em>使える構造</em>へ。</h1>
+<p class="hv hv-d1">Vector Praxisは、AI・構造思考・知識整理を、実務と収益設計へつなげる日本語プロジェクトです。読むだけで終わらず、次の判断と行動が見える形に整理します。</p>
+<div class="cta-row hv hv-d2">
 <a class="btn btn-primary" href="#set">有料セット（¥9,800）を見る</a>
 <a class="btn btn-ghost" href="ai-hensachi.html?utm_source=hub&utm_medium=content&utm_campaign=vector-hensachi-202612">無料で測る：AI活用偏差値診断（15問）</a>
 <a class="btn btn-ghost" href="https://note.com/deft_eel6718">無料記事からはじめる</a>
+</div>
+</div>
+<div class="hero-visual hv hv-d1" aria-hidden="true">
+<svg viewBox="0 0 460 360" role="img" aria-label="有料マガジン8本セットと、AI活用偏差値診断の3軸レーダーのイメージ">
+<rect x="6" y="6" width="448" height="348" rx="18" fill="#f6f7f9" stroke="#e4e7eb"/>
+<g>
+<rect x="66" y="92" width="150" height="204" rx="8" fill="#20503a"/>
+<rect x="52" y="104" width="150" height="204" rx="8" fill="#173d29"/>
+<rect x="38" y="116" width="150" height="204" rx="8" fill="#10241a"/>
+<rect x="52" y="140" width="86" height="3" fill="#c9a94e"/>
+<text x="52" y="128" font-size="10" letter-spacing="2" fill="#c9a94e" font-weight="700">VECTOR PRAXIS</text>
+<text x="52" y="172" font-size="16" font-weight="700" fill="#ffffff">AI・note・</text>
+<text x="52" y="196" font-size="16" font-weight="700" fill="#ffffff">個人収益化</text>
+<text x="52" y="220" font-size="16" font-weight="700" fill="#ffffff">実践設計</text>
+<text x="52" y="292" font-size="10.5" fill="#c3cec8">有料記事 8本セット</text>
+<rect x="140" y="98" width="88" height="30" rx="15" fill="#8a6d1f"/>
+<text x="184" y="118" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">¥9,800</text>
+</g>
+<g>
+<polygon points="300,32 355,64 245,64" fill="none" stroke="#dfe4e8"/>
+<polygon points="300,53 334,73 266,73" fill="none" stroke="#dfe4e8"/>
+<polygon points="300,75 312,82 288,82" fill="none" stroke="#dfe4e8"/>
+<line x1="300" y1="96" x2="300" y2="32" stroke="#dfe4e8"/>
+<line x1="300" y1="96" x2="355" y2="128" stroke="#dfe4e8"/>
+<line x1="300" y1="96" x2="245" y2="128" stroke="#dfe4e8"/>
+<polygon class="radar-poly" points="300,46 330,113 274,117" fill="rgba(15,81,50,.16)" stroke="#0f5132" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="300" cy="46" r="4" fill="#8a6d1f"/>
+<circle cx="330" cy="113" r="4" fill="#8a6d1f"/>
+<circle cx="274" cy="117" r="4" fill="#8a6d1f"/>
+<text x="300" y="22" font-size="11" fill="#5b6470" text-anchor="middle">制作</text>
+<text x="366" y="132" font-size="11" fill="#5b6470">発信</text>
+<text x="196" y="132" font-size="11" fill="#5b6470">収益接続</text>
+<text x="300" y="152" font-size="10.5" fill="#5b6470" text-anchor="middle">AI活用偏差値診断 · 3軸</text>
+</g>
+<g font-size="11" fill="#5b6470">
+<rect x="248" y="196" width="184" height="58" rx="10" fill="#ffffff" stroke="#e4e7eb"/>
+<text x="264" y="220" font-weight="700" fill="#1a1d21">無料診断 15問・約3分</text>
+<text x="264" y="240">結果から最弱軸が分かります</text>
+<rect x="248" y="266" width="184" height="58" rx="10" fill="#ffffff" stroke="#e4e7eb"/>
+<text x="264" y="290" font-weight="700" fill="#1a1d21">単品合計 ¥31,840 → ¥9,800</text>
+<text x="264" y="310">セットで ¥22,040 お得</text>
+</g>
+</svg>
+</div>
 </div>
 <div class="steps">
 <div class="step"><b><i>01</i>構造を読む</b>情報の並びと関係を先に掴む</div>
@@ -116,12 +205,35 @@ footer p{margin-bottom:6px;}
 <div class="diag-result" id="diagResult"></div>
 </section>
 
+<section>
+<div class="kicker">Free → Paid</div>
+<h2>無料診断から、有料マガジンまで。</h2>
+<p class="lead">まず無料で現在地を測り、結果で出た最弱軸に合わせて読む。それがこのHubの使い方です。</p>
+<div class="flow">
+<a class="flow-step rv" href="ai-hensachi.html?utm_source=hub&utm_medium=content&utm_campaign=vector-hensachi-202612"><span class="flow-num">STEP 1 · 無料</span><b>AI活用偏差値診断</b><span class="desc">15問・約3分。登録不要、回答は端末内処理のみ。</span></a>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<div class="flow-step rv"><span class="flow-num">STEP 2 · 結果</span><b>3軸スコアで現在地を確認</b><span class="desc">制作・発信・収益接続のうち、いま一番弱い軸が分かります。</span></div>
+<div class="flow-arrow" aria-hidden="true">→</div>
+<a class="flow-step paid rv" href="https://note.com/deft_eel6718/m/mde8769ff3823"><span class="flow-num">STEP 3 · 有料マガジン</span><b>AI・note・個人収益化 実践設計</b><span class="desc">有料記事8本セット。単品合計 <s>¥31,840</s> → <b>¥9,800</b></span></a>
+</div>
+</section>
+
 <section id="set" style="border-bottom:none; padding-bottom:8px;">
-<div class="featured">
+<div class="featured rv">
 <div class="kicker">Recommended — 有料マガジン</div>
 <h2>AI・note・個人収益化 実践設計</h2>
 <p>有料記事8本のセットです。案件選定から成約導線、仕事の仕組み化、収益化システムまで、ひとりで回す実務設計を一式で。単品で揃えるより¥22,040お得です。</p>
-<div class="price-row">単品合計 <s>¥31,840</s><b>¥9,800</b></div>
+<div class="mag-chips" aria-label="収録記事8本のテーマ">
+<span><i>01</i>AIエージェント運営の検証記録</span>
+<span><i>02</i>完全実装パック</span>
+<span><i>03</i>アフィリエイト仕組み化</span>
+<span><i>04</i>利益導線の収益化システム</span>
+<span><i>05</i>案件選定の実務設計</span>
+<span><i>06</i>仕事の仕組み設計</span>
+<span><i>07</i>資産が残る設計図</span>
+<span><i>08</i>Revenue Agent 実務プロンプト</span>
+</div>
+<div class="price-row">単品合計 <s>¥31,840</s><b class="countup" data-count="9800">¥9,800</b></div>
 <a class="btn" href="https://note.com/deft_eel6718/m/mde8769ff3823">販売ページで内容と価格を確認</a>
 </div>
 </section>
@@ -131,61 +243,61 @@ footer p{margin-bottom:6px;}
 <h2>知る。選ぶ。実践する。</h2>
 <p class="lead">単品でも購入できます。価格は掲載時点の参考表示です。最新価格・割引・内容は、購入前に各販売ページでご確認ください。売上を保証するものではありません。</p>
 <div class="grid">
-<div class="card">
+<div class="card rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 96"><rect width="320" height="96" fill="#eef3f0"/><g fill="#0f5132" opacity=".55"><rect x="24" y="58" width="26" height="22"/><rect x="62" y="62" width="26" height="18"/><rect x="100" y="56" width="26" height="24"/><rect x="138" y="60" width="26" height="20"/></g><line x1="24" y1="80" x2="296" y2="80" stroke="#0f5132" stroke-width="2"/><circle cx="216" cy="34" r="7" fill="#8a6d1f"/><circle cx="262" cy="24" r="7" fill="#8a6d1f"/><path d="M170 66 L210 40 M196 60 L256 30" stroke="#8a6d1f" stroke-width="2" fill="none"/></svg></div>
 <div class="tag">有料記事</div>
 <h3>AIエージェントに店を任せて3か月。60商品で売上ゼロだった店と、売れた2つの場所の話</h3>
 <p>60商品で売上ゼロだった海外ストアと、実際に売れた2つの場所の検証記録。週次キューの作り方、SKILL.md全文、支出トラッカーの設計図まで、運営の実物仕様を公開。</p>
 <div class="foot"><span class="price">¥2,980</span><a href="https://note.com/deft_eel6718/n/n7e50cb4c7dbe">販売ページを見る →</a></div>
 </div>
-<div class="card">
+<div class="card rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 96"><rect width="320" height="96" fill="#eef3f0"/><rect x="90" y="52" width="140" height="30" rx="6" fill="#0f5132" opacity=".35"/><rect x="82" y="36" width="140" height="30" rx="6" fill="#0f5132" opacity=".6"/><rect x="74" y="20" width="140" height="30" rx="6" fill="#0f5132"/><text x="94" y="40" font-size="12" font-weight="700" fill="#fff">SPEC / TEMPLATE</text><rect x="238" y="20" width="34" height="14" rx="7" fill="#8a6d1f"/></svg></div>
 <div class="tag">有料記事</div>
 <h3>AIエージェント運営の「完全実装パック」｜週次キュー・コンテンツエンジン・売上検証の実物仕様を全部渡す</h3>
 <p>実際にAIエージェントへ事業運営を渡して回している仕組みの、実物の仕様書とテンプレート一式。需要検知・生産・検証の3層構造で、「任せるだけ」で失敗する3パターンへの対策を全部開示。旗艦記事（60商品で売上ゼロだった店の話）の続編です。</p>
 <div class="foot"><span class="price">¥4,980</span><a href="https://note.com/deft_eel6718/n/n08d287865215">販売ページを見る →</a></div>
 </div>
-<div class="card">
+<div class="card rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 96"><rect width="320" height="96" fill="#eef3f0"/><polygon points="60,18 150,18 138,42 72,42" fill="#0f5132"/><polygon points="72,48 138,48 128,68 82,68" fill="#0f5132" opacity=".6"/><rect x="88" y="72" width="34" height="12" rx="6" fill="#8a6d1f"/><path d="M196 30 h64 M246 20 l14 10 -14 10" stroke="#0f5132" stroke-width="3" fill="none"/><path d="M196 62 h64 M246 52 l14 10 -14 10" stroke="#8a6d1f" stroke-width="3" fill="none"/></svg></div>
 <div class="tag">有料記事</div>
 <h3>Museで高単価アフィリエイトを仕組み化する実践書｜案件選定・成約導線・収益分析まで自動化する14日間の設計図</h3>
 <p>案件選定から記事制作、クリック分析、成果承認、改善判断までを一つの運用工程にまとめた業務設計書。案件採点シート・収益計算式・指示文6本・チェックリストのPDF付録付き。</p>
 <div class="foot"><span class="price">¥3,980</span><a href="https://note.com/deft_eel6718/n/nd81f1837ade8">販売ページを見る →</a></div>
 </div>
-<div class="card">
+<div class="card rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 96"><rect width="320" height="96" fill="#eef3f0"/><path d="M28 68 C 100 68, 120 30, 190 34 S 280 26, 292 24" stroke="#0f5132" stroke-width="3" fill="none"/><circle cx="28" cy="68" r="7" fill="#0f5132"/><circle cx="112" cy="44" r="7" fill="#0f5132" opacity=".65"/><circle cx="196" cy="33" r="7" fill="#0f5132" opacity=".4"/><circle cx="292" cy="24" r="11" fill="#8a6d1f"/><text x="292" y="29" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">¥</text></svg></div>
 <div class="tag">有料記事</div>
 <h3>AI副業は「6人のAI」より「1本の利益導線」で決まる｜需要調査から初売上まで。6役AIエージェントで作る収益化システム実装書</h3>
 <p>需要証拠スコア、6役AIの役割分担と停止条件、コピペ用プロンプト6本、損益シミュレーター（Excel付録）、14日間の実行計画とファネル診断表。</p>
 <div class="foot"><span class="price">¥3,480</span><a href="https://note.com/deft_eel6718/n/nf23415379d19">販売ページを見る →</a></div>
 </div>
-<div class="card">
+<div class="card rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 96"><rect width="320" height="96" fill="#eef3f0"/><g stroke="#0f5132" stroke-width="3" fill="none"><path d="M36 26 l6 6 10 -12"/><path d="M36 52 l6 6 10 -12"/><path d="M36 78 l6 6 10 -12"/></g><g fill="#0f5132" opacity=".5"><rect x="66" y="24" width="90" height="7" rx="3.5"/><rect x="66" y="50" width="70" height="7" rx="3.5"/><rect x="66" y="76" width="80" height="7" rx="3.5"/></g><circle cx="248" cy="48" r="26" fill="none" stroke="#8a6d1f" stroke-width="4"/><path d="M248 48 L248 30" stroke="#8a6d1f" stroke-width="4"/><path d="M248 48 L262 56" stroke="#8a6d1f" stroke-width="4"/></svg></div>
 <div class="tag">有料記事</div>
 <h3>高単価アフィリエイトは「報酬額」で選ぶな。フリーランスのための案件選定・集客・成果確定・収益改善 実務設計書</h3>
 <p>報酬額ではなく、成果発生率と承認率まで含めた期待収益で案件を選ぶための実務設計書。</p>
 <div class="foot"><span class="price">¥6,980</span><a href="https://note.com/deft_eel6718/m/mde8769ff3823">セット／単品はnoteで確認 →</a></div>
 </div>
-<div class="card">
+<div class="card rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 96"><rect width="320" height="96" fill="#eef3f0"/><path d="M160 14 a34 34 0 1 1 -24 10" stroke="#0f5132" stroke-width="4" fill="none"/><polygon points="128,10 148,20 124,30" fill="#0f5132"/><circle cx="160" cy="14" r="7" fill="#8a6d1f"/><circle cx="194" cy="48" r="7" fill="#0f5132"/><circle cx="126" cy="48" r="7" fill="#0f5132" opacity=".55"/><text x="160" y="53" font-size="13" font-weight="700" fill="#0f5132" text-anchor="middle">仕組み</text></svg></div>
 <div class="tag">有料記事</div>
 <h3>AIを使っても仕事が減らない人へ。ひとりで回す「仕事の仕組み」完全設計書</h3>
 <p>AI導入で作業が増える構造を読み解き、ひとりで回る仕事の仕組みへ組み替える設計書。</p>
 <div class="foot"><span class="price">¥4,980</span><a href="https://note.com/deft_eel6718/m/mde8769ff3823">セット／単品はnoteで確認 →</a></div>
 </div>
-<div class="card">
+<div class="card rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 96"><rect width="320" height="96" fill="#eef3f0"/><g fill="#0f5132"><rect x="36" y="64" width="44" height="16" opacity=".35"/><rect x="92" y="50" width="44" height="30" opacity=".55"/><rect x="148" y="36" width="44" height="44" opacity=".75"/><rect x="204" y="22" width="44" height="58"/></g><rect x="204" y="22" width="44" height="10" fill="#8a6d1f"/><path d="M36 58 L248 14" stroke="#8a6d1f" stroke-width="2.5" stroke-dasharray="5 5"/></svg></div>
 <div class="tag">有料記事</div>
 <h3>なぜ日本のAIフリーランサーは、働き続けても資産が残らないのか？｜イスラム経済に学ぶ「技術・資本・利益」の新しい設計図</h3>
 <p>労働が資産に変わらない構造を、技術・資本・利益の配分から読み直す設計図。</p>
 <div class="foot"><span class="price">¥2,480</span><a href="https://note.com/deft_eel6718/m/mde8769ff3823">セット／単品はnoteで確認 →</a></div>
 </div>
-<div class="card">
+<div class="card rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 96"><rect width="320" height="96" fill="#eef3f0"/><path d="M24 56 h52 l12 -22 16 40 12 -18 h60" stroke="#0f5132" stroke-width="3" fill="none"/><circle cx="238" cy="48" r="24" fill="#8a6d1f"/><text x="238" y="56" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">¥</text><path d="M176 56 h34" stroke="#0f5132" stroke-width="3"/></svg></div>
 <div class="tag">有料記事</div>
 <h3>AIを24時間動かしても稼げない理由。売上に直結する「Revenue Agent」実務プロンプト5選</h3>
 <p>稼働時間ではなく売上への接続で設計する、Revenue Agentの実務プロンプト集。</p>
 <div class="foot"><span class="price">¥1,980</span><a href="https://note.com/deft_eel6718/m/mde8769ff3823">セット／単品はnoteで確認 →</a></div>
 </div>
-<div class="card">
+<div class="card rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 96"><rect width="320" height="96" fill="#eef3f0"/><g stroke="#0f5132" stroke-width="2.5"><line x1="90" y1="30" x2="160" y2="66"/><line x1="230" y1="30" x2="160" y2="66"/><line x1="90" y1="30" x2="230" y2="30"/></g><circle cx="90" cy="30" r="12" fill="#0f5132"/><circle cx="230" cy="30" r="12" fill="#0f5132" opacity=".6"/><circle cx="160" cy="66" r="13" fill="#8a6d1f"/><text x="160" y="71" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">OS</text></svg></div>
 <div class="tag">実装キット · Stratum Praxis</div>
 <h3>Cross-Agent Operating Kit｜AI運用ルールを持ち運べる実装キット</h3>
 <p>Claude・Codex・Cursor間で、権限・Human Gate・停止条件・状態を保つ既存の実装キットです。</p>
 <div class="foot"><span class="price">$69〜</span><a href="https://stratumpraxis.com/">販売ページを見る →</a></div>
 </div>
-<div class="card">
+<div class="card rv"><div class="cover" aria-hidden="true"><svg viewBox="0 0 320 96"><rect width="320" height="96" fill="#eef3f0"/><path d="M160 24 C 130 12, 96 14, 66 22 L66 74 C 96 66, 130 64, 160 76 C 190 64, 224 66, 254 74 L254 22 C 224 14, 190 12, 160 24 Z" fill="#ffffff" stroke="#0f5132" stroke-width="2.5"/><line x1="160" y1="24" x2="160" y2="76" stroke="#0f5132" stroke-width="2"/><g stroke="#c3cec8" stroke-width="3"><line x1="82" y1="36" x2="142" y2="30"/><line x1="82" y1="50" x2="142" y2="44"/><line x1="178" y1="30" x2="238" y2="36"/><line x1="178" y1="44" x2="238" y2="50"/></g></svg></div>
 <div class="tag">無料記事</div>
 <h3>無料記事から全体像を掴む</h3>
 <p>考え方との相性は、まず無料記事で確認できます。記事一覧はnoteで公開しています。</p>
@@ -272,6 +384,41 @@ result.innerHTML =
 '<p style="margin-top:12px;">この画面の無料診断は次の一手を整理するものです。有料記事は関連テーマの解説です。購入前にリンク先の無料部分・目次・最新価格と条件を確認してください。売上を保証するものではありません。</p>';
 result.scrollIntoView({behavior:'smooth', block:'nearest'});
 });
+</script>
+<script>
+(function(){
+'use strict';
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el){
+var target = parseInt(el.getAttribute('data-count'),10);
+if(!target) return;
+var start = null, dur = 700;
+function fmt(v){ return '¥' + v.toLocaleString('ja-JP'); }
+function tick(ts){
+if(!start) start = ts;
+var p = Math.min(1,(ts-start)/dur), e = 1-Math.pow(1-p,3);
+el.textContent = fmt(Math.round(target*e));
+if(p<1) requestAnimationFrame(tick); else el.textContent = fmt(target);
+}
+requestAnimationFrame(tick);
+}
+function activate(el){
+el.classList.add('on');
+var c = el.querySelector('.countup');
+if(c && !reduce) countUp(c);
+}
+var els = document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)){
+for(var i=0;i<els.length;i++) activate(els[i]);
+return;
+}
+var io = new IntersectionObserver(function(entries){
+entries.forEach(function(en){
+if(en.isIntersecting){ activate(en.target); io.unobserve(en.target); }
+});
+},{threshold:.18});
+els.forEach(function(el){ io.observe(el); });
+})();
 </script>
 </body>
 </html>
