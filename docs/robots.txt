@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stratumpraxis.github.io/vector-praxis-japan/sitemap.xml
