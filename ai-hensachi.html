@@ -11,6 +11,10 @@
 <meta property="og:title" content="個人収益化 AI活用偏差値診断｜Vector Praxis">
 <meta property="og:description" content="無料・登録不要の自己点検ツール。AIを使って“稼ぐ側”に回れているかを、制作・発信・収益接続の3軸、15問（約3分）で測り、偏差値方式のモデルスコアで表示します。回答は端末内で処理され、送信・保存されません。">
 <meta property="og:url" content="https://stratumpraxis.github.io/vector-praxis-japan/ai-hensachi.html">
+<meta property="og:image" content="https://stratumpraxis.github.io/vector-praxis-japan/og-ai-hensachi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:card" content="summary">
 <style>
 :root{
@@ -347,6 +351,7 @@ AXES.forEach(function(ax){ QS[ax[0]].forEach(function(q,i){ if(form.querySelecto
 return n;
 }
 form.addEventListener('change',function(){
+if(window.__mStart)__mStart();
 var n=answeredCount(); countEl.textContent=n+' / 15 回答済み'; barEl.style.width=(n/15*100)+'%';
 });
 
@@ -503,7 +508,7 @@ var shareUrl='https://stratumpraxis.github.io/vector-praxis-japan/ai-hensachi.ht
 document.getElementById('vp-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText)+'&url='+encodeURIComponent(shareUrl);
 var panel=document.getElementById('resultPanel'); panel.hidden=false;
 panel.scrollIntoView({behavior:'smooth',block:'start'});
-vpMeasure('complete','score-'+score);
+vpMeasure('complete'); if(window.__mTrack)__mTrack('diagnosis_complete');
 try{ drawRadar(axScores); animateResult(axScores, score); }catch(e){}
 });
 
@@ -519,6 +524,52 @@ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.wr
 else { var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} ta.remove(); done();}
 });
 vpMeasure('view','');
+})();
+</script>
+<!-- measurement: 4 aggregate events only (visit/start/complete/product_click).
+     Sends lane, diagnosis_id, product_id, sanitized utm_*, qa_test, a session-only
+     random id and the page path. Never answers, scores, result types, free text,
+     cookies or persistent identifiers. No external send while the key is a placeholder. -->
+<p style="font-size:12px;opacity:.65;text-align:center;margin:24px 16px">回答はブラウザの中だけで処理され、送信・保存されません。改善のため、ページ表示・診断の開始と完了・商品リンクのクリックといった集計イベントだけを、回答内容や結果、個人を特定する情報を含めずに数えています。</p>
+<script>
+(function(){
+'use strict';
+var CFG={lane:'vector',diagnosis_id:'ai-hensachi',key:'phc_oTYapRSNXDtn8aY7wMNHfCDexRTkfb2H44MDVXwoUMSN',host:'https://us.i.posthog.com'};
+var ALLOWED=['diagnosis_visit','diagnosis_start','diagnosis_complete','product_click'];
+window.__mEvents=[];
+function clean(v){return typeof v==='string'?v.replace(/[^A-Za-z0-9_-]/g,'').slice(0,60):'';}
+function sid(){try{var k='m_session_id',v=sessionStorage.getItem(k);
+  if(!v){v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'s'+Date.now()+Math.random().toString(36).slice(2);sessionStorage.setItem(k,v);}
+  return v;}catch(e){return 'no-session';}}
+window.__mTrack=function(ev,productId){
+  if(ALLOWED.indexOf(ev)<0)return null;
+  var p={distinct_id:sid(),lane:CFG.lane,diagnosis_id:CFG.diagnosis_id,path:location.pathname,
+         '$process_person_profile':false};
+  if(ev==='product_click'&&productId)p.product_id=clean(productId);
+  try{var q=new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){var v=clean(q.get(k)||'');if(v)p[k]=v;});
+    if(q.get('qa_test')==='true'||q.get('qa_test')==='1')p.qa_test=true;}catch(e){}
+  window.__mEvents.push({event:ev,properties:p});
+  if(CFG.key.indexOf('__')===0)return p; /* placeholder: no external connection */
+  try{fetch(CFG.host+'/capture/',{method:'POST',keepalive:true,
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({api_key:CFG.key,event:ev,properties:p,timestamp:new Date().toISOString()})}).catch(function(){});}catch(e){}
+  return p;
+};
+var started=false;
+window.__mStart=function(){if(!started){started=true;window.__mTrack('diagnosis_start');}};
+window.__mTrack('diagnosis_visit');
+var b=document.getElementById('btn-start'); if(b)b.addEventListener('click',window.__mStart);
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[href]'):null; if(!a)return;
+  if(a.dataset&&a.dataset.track)return; /* engine側で数える棚リンクは二重に数えない */
+  var pid=a.dataset&&a.dataset.product;
+  if(!pid){try{var u=new URL(a.href);
+    if(u.hostname==='note.com'&&/\/(n|m)\//.test(u.pathname))pid=u.pathname.split('/').filter(Boolean).pop();
+    else if(u.hostname==='note.com'&&/\/membership/.test(u.pathname))pid='membership';
+    else return;}catch(err){return;}}
+  window.__mTrack('product_click',pid);
+},true);
 })();
 </script>
 </body>
